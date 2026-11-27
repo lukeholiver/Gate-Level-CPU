@@ -45,29 +45,26 @@ module InstructionSequencerFSM (
   wire Q0;
   wire Q1;
   wire Op0;
-  wire Clear;
+  wire s0;
   wire D0;
   wire D1;
   wire D2;
-  wire s0;
   wire s1;
   wire s2;
   wire s3;
   wire s4;
   wire s5;
-  wire clr;
-  assign s0 = ~ Clock;
+  wire s6;
   assign s1 = ~ Clock;
   assign s2 = ~ Clock;
-  assign clr = ~ Reset;
+  assign s3 = ~ Clock;
   assign Op0 = OpCode[0];
-  assign Clear = ~ (Execute_temp & ((Q0 & ~ OpCode[1] & ~ OpCode[2]) | (OpCode[1] & OpCode[2])));
   DIG_D_FF_1bit #(
     .Default(0)
   )
   DIG_D_FF_1bit_i0 (
     .D( D0 ),
-    .C( s2 ),
+    .C( s3 ),
     .Q( Q0 )
   );
   DIG_D_FF_1bit #(
@@ -75,7 +72,7 @@ module InstructionSequencerFSM (
   )
   DIG_D_FF_1bit_i1 (
     .D( D1 ),
-    .C( s0 ),
+    .C( s1 ),
     .Q( Q1 )
   );
   DIG_D_FF_1bit #(
@@ -83,23 +80,24 @@ module InstructionSequencerFSM (
   )
   DIG_D_FF_1bit_i2 (
     .D( D2 ),
-    .C( s1 ),
+    .C( s2 ),
     .Q( Execute_temp )
   );
-  assign D0 = (~ Q0 & Clear);
-  assign D1 = ((Q0 ^ Q1) & Clear);
-  assign D2 = (Clear & ((Q0 & Q1) ^ Execute_temp));
+  assign s0 = (~ Reset & ~ (Execute_temp & ((Q0 & ~ OpCode[1] & ~ OpCode[2]) | (OpCode[1] & OpCode[2]))));
+  assign D0 = (~ Q0 & s0);
+  assign D1 = ((Q0 ^ Q1) & s0);
+  assign D2 = (s0 & ((Q0 & Q1) ^ Execute_temp));
   assign T7 = (Q0 & Q1 & Execute_temp);
-  assign s3 = ~ Q0;
-  assign s4 = ~ Q1;
-  assign s5 = ~ Execute_temp;
-  assign T0 = (s3 & s4 & s5);
-  assign T1 = (Q0 & s4 & s5);
-  assign T2 = (s3 & Q1 & s5);
-  assign T3 = (Q0 & Q1 & s5);
-  assign T4 = (s3 & s4 & Execute_temp);
-  assign T5 = (Q0 & s4 & Execute_temp);
-  assign T6 = (s3 & Q1 & Execute_temp);
+  assign s4 = ~ Q0;
+  assign s5 = ~ Q1;
+  assign s6 = ~ Execute_temp;
+  assign T0 = (s4 & s5 & s6);
+  assign T1 = (Q0 & s5 & s6);
+  assign T2 = (s4 & Q1 & s6);
+  assign T3 = (Q0 & Q1 & s6);
+  assign T4 = (s4 & s5 & Execute_temp);
+  assign T5 = (Q0 & s5 & Execute_temp);
+  assign T6 = (s4 & Q1 & Execute_temp);
   assign Execute = Execute_temp;
 endmodule
 
@@ -481,6 +479,7 @@ module Datapath (
   input F0,
   input F1,
   input Read,
+  input Reset,
   output [4:0] AddressBus,
   output [2:0] Opcode,
   output Z,
@@ -545,7 +544,7 @@ module Datapath (
   // MAR
   Register8 Register8_i6 (
     .D( DataBusOut_temp ),
-    .rst( 1'b0 ),
+    .rst( Reset ),
     .en( Cmar ),
     .clk( Clock ),
     .Q( s0 )
@@ -553,7 +552,7 @@ module Datapath (
   // MBR
   Register8 Register8_i7 (
     .D( DataBusOut_temp ),
-    .rst( 1'b0 ),
+    .rst( Reset ),
     .en( Cmbr ),
     .clk( Clock ),
     .Q( s1 )
@@ -561,7 +560,7 @@ module Datapath (
   // IR
   Register8 Register8_i8 (
     .D( DataBusOut_temp ),
-    .rst( 1'b0 ),
+    .rst( Reset ),
     .en( Cir ),
     .clk( Clock ),
     .Q( s2 )
@@ -569,7 +568,7 @@ module Datapath (
   // PC
   Register8 Register8_i9 (
     .D( DataBusOut_temp ),
-    .rst( 1'b0 ),
+    .rst( Reset ),
     .en( Cpc ),
     .clk( Clock ),
     .Q( s3 )
@@ -577,7 +576,7 @@ module Datapath (
   // D0
   Register8 Register8_i10 (
     .D( DataBusOut_temp ),
-    .rst( 1'b0 ),
+    .rst( Reset ),
     .en( Cd0 ),
     .clk( Clock ),
     .Q( Pin )
@@ -585,7 +584,7 @@ module Datapath (
   // ALU
   Register8 Register8_i11 (
     .D( ALUres ),
-    .rst( 1'b0 ),
+    .rst( Reset ),
     .en( Calu ),
     .clk( Clock ),
     .Q( s4 )
@@ -749,6 +748,7 @@ module SimpleCPU (
     .F0( s30 ),
     .F1( s31 ),
     .Read( Read_temp ),
+    .Reset( Reset ),
     .AddressBus( AddressBus ),
     .Opcode( s0 ),
     .Z( s18 ),

@@ -43,6 +43,11 @@ module SimpleCPU_TB;
         reset = 1;
         #20 reset = 0;     // wait 20 ns, then release set
         #30000
+        wait (port == 8'h07);        // let it count up to 07
+        #5 reset = 1;
+        $display("--- RESET at t=%0t ---", $time);
+        #20 reset = 0;
+        #20000
         $finish;             // end the simulation
     end
 
