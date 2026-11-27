@@ -98,7 +98,7 @@
       <elementAttributes>
         <entry>
           <string>Label</string>
-          <string>DataBus</string>
+          <string>DataBusIn</string>
         </entry>
         <entry>
           <string>Bits</string>
@@ -116,6 +116,30 @@
         </entry>
       </elementAttributes>
       <pos x="1360" y="-80"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>DataBusOut</string>
+        </entry>
+        <entry>
+          <string>Bits</string>
+          <int>8</int>
+        </entry>
+      </elementAttributes>
+      <pos x="1780" y="180"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>WriteEn</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1700" y="60"/>
     </visualElement>
   </visualElements>
   <wires>
@@ -192,6 +216,10 @@
       <p2 x="1420" y="400"/>
     </wire>
     <wire>
+      <p1 x="1340" y="80"/>
+      <p2 x="1680" y="80"/>
+    </wire>
+    <wire>
       <p1 x="1340" y="-20"/>
       <p2 x="1520" y="-20"/>
     </wire>
@@ -226,6 +254,10 @@
     <wire>
       <p1 x="1020" y="280"/>
       <p2 x="1120" y="280"/>
+    </wire>
+    <wire>
+      <p1 x="560" y="280"/>
+      <p2 x="600" y="280"/>
     </wire>
     <wire>
       <p1 x="1280" y="220"/>
@@ -268,12 +300,20 @@
       <p2 x="1120" y="420"/>
     </wire>
     <wire>
+      <p1 x="1320" y="420"/>
+      <p2 x="1420" y="420"/>
+    </wire>
+    <wire>
       <p1 x="740" y="360"/>
       <p2 x="1120" y="360"/>
     </wire>
     <wire>
       <p1 x="1280" y="360"/>
       <p2 x="1420" y="360"/>
+    </wire>
+    <wire>
+      <p1 x="560" y="360"/>
+      <p2 x="580" y="360"/>
     </wire>
     <wire>
       <p1 x="1280" y="300"/>
@@ -304,7 +344,15 @@
       <p2 x="1120" y="180"/>
     </wire>
     <wire>
+      <p1 x="1640" y="180"/>
+      <p2 x="1780" y="180"/>
+    </wire>
+    <wire>
       <p1 x="580" y="-120"/>
+      <p2 x="600" y="-120"/>
+    </wire>
+    <wire>
+      <p1 x="600" y="-120"/>
       <p2 x="1100" y="-120"/>
     </wire>
     <wire>
@@ -344,16 +392,12 @@
       <p2 x="1080" y="60"/>
     </wire>
     <wire>
+      <p1 x="1680" y="60"/>
+      <p2 x="1700" y="60"/>
+    </wire>
+    <wire>
       <p1 x="1080" y="60"/>
       <p2 x="1380" y="60"/>
-    </wire>
-    <wire>
-      <p1 x="1680" y="160"/>
-      <p2 x="1680" y="520"/>
-    </wire>
-    <wire>
-      <p1 x="1360" y="0"/>
-      <p2 x="1360" y="140"/>
     </wire>
     <wire>
       <p1 x="1280" y="-60"/>
@@ -362,10 +406,6 @@
     <wire>
       <p1 x="1700" y="140"/>
       <p2 x="1700" y="540"/>
-    </wire>
-    <wire>
-      <p1 x="500" y="60"/>
-      <p2 x="500" y="340"/>
     </wire>
     <wire>
       <p1 x="1380" y="20"/>
@@ -384,12 +424,12 @@
       <p2 x="520" y="540"/>
     </wire>
     <wire>
-      <p1 x="1080" y="60"/>
-      <p2 x="1080" y="140"/>
-    </wire>
-    <wire>
       <p1 x="1320" y="-80"/>
       <p2 x="1320" y="120"/>
+    </wire>
+    <wire>
+      <p1 x="1320" y="120"/>
+      <p2 x="1320" y="420"/>
     </wire>
     <wire>
       <p1 x="780" y="180"/>
@@ -404,7 +444,39 @@
       <p2 x="1100" y="120"/>
     </wire>
     <wire>
+      <p1 x="1680" y="160"/>
+      <p2 x="1680" y="520"/>
+    </wire>
+    <wire>
+      <p1 x="1680" y="60"/>
+      <p2 x="1680" y="80"/>
+    </wire>
+    <wire>
+      <p1 x="1360" y="0"/>
+      <p2 x="1360" y="140"/>
+    </wire>
+    <wire>
+      <p1 x="560" y="280"/>
+      <p2 x="560" y="360"/>
+    </wire>
+    <wire>
+      <p1 x="500" y="60"/>
+      <p2 x="500" y="340"/>
+    </wire>
+    <wire>
+      <p1 x="1080" y="60"/>
+      <p2 x="1080" y="140"/>
+    </wire>
+    <wire>
+      <p1 x="600" y="-120"/>
+      <p2 x="600" y="280"/>
+    </wire>
+    <wire>
       <p1 x="1340" y="-20"/>
+      <p2 x="1340" y="80"/>
+    </wire>
+    <wire>
+      <p1 x="1340" y="80"/>
       <p2 x="1340" y="140"/>
     </wire>
   </wires>
