@@ -12,8 +12,16 @@
       <elementName>Clock</elementName>
       <elementAttributes>
         <entry>
+          <string>runRealTime</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
           <string>Label</string>
           <string>Clock</string>
+        </entry>
+        <entry>
+          <string>Frequency</string>
+          <int>100</int>
         </entry>
       </elementAttributes>
       <pos x="420" y="260"/>
@@ -35,7 +43,25 @@
     </visualElement>
     <visualElement>
       <elementName>EEPROM</elementName>
-      <elementAttributes/>
+      <elementAttributes>
+        <entry>
+          <string>AddrBits</string>
+          <int>5</int>
+        </entry>
+        <entry>
+          <string>isProgramMemory</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Bits</string>
+          <int>8</int>
+        </entry>
+        <entry>
+          <string>Data</string>
+          <data>19,37,1a,38,17,3f,97,1b,77,eb,c4,1d,1d,4*3f,b8,18,3f,58,e0,d1
+,5,a,0,a,a,0,10</data>
+        </entry>
+      </elementAttributes>
       <pos x="1160" y="260"/>
     </visualElement>
     <visualElement>
