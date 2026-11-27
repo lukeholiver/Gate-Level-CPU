@@ -72,7 +72,7 @@
       <elementAttributes>
         <entry>
           <string>NetName</string>
-          <string>F0</string>
+          <string>F0_8</string>
         </entry>
       </elementAttributes>
       <pos x="360" y="340"/>
@@ -210,7 +210,7 @@
         </entry>
         <entry>
           <string>NetName</string>
-          <string>F1</string>
+          <string>F1_8</string>
         </entry>
       </elementAttributes>
       <pos x="500" y="200"/>
@@ -238,7 +238,7 @@
         </entry>
         <entry>
           <string>NetName</string>
-          <string>F1</string>
+          <string>F1_8</string>
         </entry>
       </elementAttributes>
       <pos x="560" y="280"/>
@@ -252,7 +252,7 @@
         </entry>
         <entry>
           <string>NetName</string>
-          <string>F0</string>
+          <string>F0_8</string>
         </entry>
       </elementAttributes>
       <pos x="560" y="320"/>
@@ -318,7 +318,7 @@
         </entry>
         <entry>
           <string>NetName</string>
-          <string>F0</string>
+          <string>F0_8</string>
         </entry>
       </elementAttributes>
       <pos x="560" y="460"/>
@@ -342,7 +342,7 @@
         </entry>
         <entry>
           <string>NetName</string>
-          <string>F1</string>
+          <string>F1_8</string>
         </entry>
       </elementAttributes>
       <pos x="520" y="420"/>
@@ -396,7 +396,7 @@
       <elementAttributes>
         <entry>
           <string>NetName</string>
-          <string>F1</string>
+          <string>F1_8</string>
         </entry>
       </elementAttributes>
       <pos x="360" y="560"/>
