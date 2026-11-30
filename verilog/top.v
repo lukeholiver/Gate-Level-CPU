@@ -53,7 +53,6 @@ module top (
         .seg(seg),
         .an(an)
     );
-
     
     // instantiate CPU
     SimpleCPU CPU (
