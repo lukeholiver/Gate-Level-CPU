@@ -11,3 +11,7 @@ differences between verilog and Digital:
 - added dedicated WriteEn port (simple CPU)
 - added dedicated reset port (instructionsequencerFSM)
 - added dedicated read port (datapath)
+
+
+adding clock modes for step and autoclock
+- Constraint: should only switch clock modes while holding reset to prevent short cycles
