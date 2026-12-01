@@ -11,7 +11,7 @@ module memory(
 
     // memory and initalization
     reg [7:0] mem [0:31];
-    initial $readmemh("timer_program.hex", mem);
+    initial $readmemh("timer_program.mem", mem);
 
     // asynch memory read
     assign dout = mem[addr];
